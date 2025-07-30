@@ -1,17 +1,3 @@
-# == DO NOT EDIT THE FOLLOWING LINES for the Raspberry Pi Pico VS Code Extension to work ==
-if(WIN32)
-    set(USERHOME $ENV{USERPROFILE})
-else()
-    set(USERHOME $ENV{HOME})
-endif()
-set(sdkVersion 2.1.0)
-set(toolchainVersion 13_3_Rel1)
-set(picotoolVersion 2.1.0)
-set(picoVscode ${USERHOME}/.pico-sdk/cmake/pico-vscode.cmake)
-if (EXISTS ${picoVscode})
-    include(${picoVscode})
-endif()
-# ====================================================================================
 cmake_minimum_required(VERSION 3.13)
 
 set(CMAKE_C_STANDARD 11)
@@ -37,17 +23,29 @@ add_subdirectory(external/FatFs_SPI)
 # Define o executável principal do seu projeto
 add_executable(${PROJECT_NAME}
     src/main.c
-    # Adicione aqui outros arquivos .c ou .cpp do seu projeto principal se houver
+    src/mpu6050.c
+    src/oledgfx.c
+    src/ssd1306.c
+    config/hw_config.c
+    src/rgb_led.c
+    src/mlt8530.c
+    src/push_button.c
 )
 
 target_include_directories(${PROJECT_NAME} PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/include
     )
 
+target_include_directories(${PROJECT_NAME} PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/config
+    )
+
 # Vincula as bibliotecas necessárias ao executável principal
 target_link_libraries(${PROJECT_NAME}
-    FatFs_SPI    # Inclui FatFs e todos os seus drivers de SD e dependências de hardware
-    hardware_adc # Para usar as funções do ADC diretamente no seu código
+    FatFs_SPI
+    hardware_i2c
+    hardware_pwm
+    hardware_timer
 )
 
 # Configura o stdio (Serial over USB e UART)
