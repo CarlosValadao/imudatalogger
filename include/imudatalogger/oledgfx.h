@@ -1,7 +1,7 @@
 #ifndef OLEDGFX_H
 #define OLEDGFX_H
 
-#include "ssd1306.h"
+#include "imudatalogger/ssd1306.h"
 #include <stdint.h>
 
 /**
@@ -199,7 +199,10 @@ void oledgfx_render(ssd1306_t *ssd);
  */
 void oledgfx_draw_border(ssd1306_t *ssd, uint8_t thickness);
 
-void oledgfx_draw_string(ssd1306_t *ssd, const char* str, uint8_t x, uint8_t y);
+inline void oledgfx_draw_string(ssd1306_t *ssd, const char* str, uint8_t y, uint8_t x)
+{
+    ssd1306_draw_string(ssd, str, x, y);
+}
 
 void oledgfx_draw_resistor(ssd1306_t *ssd, uint8_t x, uint8_t y);
 
