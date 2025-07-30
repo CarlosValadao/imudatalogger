@@ -1,4 +1,4 @@
-# IMUDatalogger
+# IMUDatalogger [Vídeo de Apresentação](drive.google.com)
 
 O **imudatalogger** é um sistema de datalogger projetado para capturar e registrar dados de aceleração e giro a partir do sensor MPU6050 nos três eixos (X, Y, Z). Os dados são armazenados em tempo real em um arquivo CSV no cartão microSD para análise posterior. O sistema oferece uma interface simples de controle via comunicação UART, feedback visual por meio de um display OLED e feedback sonoro com um buzzer.
 
@@ -37,7 +37,7 @@ Capturar dados de aceleração e giro a partir do sensor MPU6050 e armazená-los
 - **FatFs SPI:** Biblioteca para comunicação com o cartão SD via SPI.
 - **MPU6050 Driver:** Controle do sensor via I2C.
 - **Comunicação Serial UART:** Interface de controle e monitoramento.
-- **Script Python (matplotlib):** Utilizado para mover os dados para o computador e exibi-los de forma gráfica.
+- **Script Python (pandas):** Utilizado para mover os dados para o computador e exibi-los de forma gráfica.
 
 ## Como Usar 🛠️
 
