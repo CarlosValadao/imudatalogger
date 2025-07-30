@@ -75,7 +75,7 @@ void rgb_init_all(rgb_led_t *rgb, uint8_t red, uint8_t green, uint8_t blue, floa
  * @param pins Ponteiro para a estrutura contendo os pinos GPIO dos LEDs.
  * @param intensity Intensidade do LED vermelho, variando de 0 a 100.
  */
-void rgb_turn_on_red(const rgb_led_t *pins, uint8_t intensity)
+void rgb_turn_on_red(const rgb_led_t *pins, uint16_t intensity)
 {
     //uint16_t led_intensity = calculate_led_intensity_value(intensity); // Calcula a intensidade do LED
     pwm_set_gpio_level(pins->red, intensity); // Acende o LED vermelho com a intensidade calculada
@@ -102,7 +102,7 @@ void rgb_turn_off_red(const rgb_led_t *pins)
  * @param pins Ponteiro para a estrutura contendo os pinos GPIO dos LEDs.
  * @param intensity Intensidade do LED verde, variando de 0 a 100.
  */
-void rgb_turn_on_green(const rgb_led_t *pins, uint8_t intensity)
+void rgb_turn_on_green(const rgb_led_t *pins, uint16_t intensity)
 {
     //uint16_t led_intensity = calculate_led_intensity_value(intensity); // Calcula a intensidade do LED
     pwm_set_gpio_level(pins->green, intensity); // Acende o LED verde com a intensidade calculada
