@@ -1,4 +1,4 @@
-# IMUDatalogger [Vídeo de Apresentação](drive.google.com)
+# IMUDatalogger [Vídeo de Apresentação](https://drive.google.com/file/d/1SyjBI3uiAHUGGXw-O5pUqA2v5MxsN8AZ/view?usp=sharing)
 
 O **imudatalogger** é um sistema de datalogger projetado para capturar e registrar dados de aceleração e giro a partir do sensor MPU6050 nos três eixos (X, Y, Z). Os dados são armazenados em tempo real em um arquivo CSV no cartão microSD para análise posterior. O sistema oferece uma interface simples de controle via comunicação UART, feedback visual por meio de um display OLED e feedback sonoro com um buzzer.
 
